@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2025 Interactive Calendar</title>
+  <style>
+    :root{
+      --bg: #eaf6ff;
+      --card: #d6efff;
+      --accent: #9ad0ff;
+      --text: #052a4a;
+      --holiday: #0b4da3;
+      --weekend: #e6e6fa; /* lavender */
+      --event: #ffb347;   /* orange for college events */
+    }
+    *{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;padding:28px;background:linear-gradient(180deg,var(--bg),#f3fbff);color:var(--text)}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    h1{margin:0;font-size:20px}
+    .year-badge{background:var(--card);padding:8px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(13,70,120,0.06)}
+
+    .calendar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .month{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(13,70,120,0.06);transition:transform .2s}
+    .month:hover{transform:scale(1.02)}
+    .month-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .month-name{font-weight:600}
+    .month-table{width:100%;border-collapse:collapse}
+    th{font-weight:600;padding:6px 0;font-size:12px;color:var(--text);opacity:0.9}
+    td{width:14.2857%;padding:6px;border-radius:8px;text-align:center;vertical-align:top;height:80px;cursor:pointer;transition:background .2s}
+    td:hover{background:var(--accent);color:white}
+    td .date{display:block;padding:4px;border-radius:6px;font-weight:600}
+
+    td.holiday{background:linear-gradient(90deg,var(--holiday),#2b63b8);color:white}
+    td.holiday .date{background:rgba(255,255,255,0.1)}
+    td.weekend{background:var(--weekend)}
+    td.event{background:var(--event);color:white}
+
+    /* label for holiday/event name */
+    .label {
+      font-size: 10px;
+      margin-top: 4px;
+      display: block;
+      line-height: 1.2;
+      white-space: normal;
+      word-wrap: break-word;
+    }
+    td.holiday .label,
+    td.event .label { color: #fff; font-weight:500; }
+
+    .legend{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .legend .item{display:flex;gap:8px;align-items:center;font-size:13px}
+    .swatch{width:18px;height:18px;border-radius:4px}
+
+    @media (max-width:1000px){.calendar-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.calendar-grid{grid-template-columns:repeat(1,1fr)} td{height:70px}}
+
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:1000}
+    .modal-content{background:white;padding:20px;border-radius:12px;min-width:300px;max-width:400px;box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+    .modal-content h2{margin-top:0}
+    .modal button{margin-top:12px;background:var(--accent);border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .modal button:hover{background:#78c4ff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="year-badge"><strong>Calendar</strong> — 2025</div>
+    <h1>Interactive Calendar (2025)</h1>
+  </header>
+
+  <main>
+    <div class="calendar-grid" id="calendar"></div>
+    <div class="legend">
+      <div class="item"><div class="swatch" style="background:var(--holiday)"></div> Holiday</div>
+      <div class="item"><div class="swatch" style="background:var(--weekend)"></div> Weekend</div>
+      <div class="item"><div class="swatch" style="background:var(--card)"></div> Day cell</div>
+      <div class="item"><div class="swatch" style="background:var(--event)"></div> College Event</div>
+    </div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-labelledby="modal-date" aria-describedby="modal-info">
+    <div class="modal-content">
+      <h2 id="modal-date"></h2>
+      <p id="modal-info"></p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const YEAR = 2025;
+    const holidays = {
+      "2025-01-01":"New Year's Day",
+      "2025-02-14":"Valentine's Day",
+      "2025-04-18":"Good Friday",
+      "2025-04-20":"Easter Sunday",
+      "2025-05-01":"Labour Day",
+      "2025-07-04":"Independence Day (US)",
+      "2025-12-25":"Christmas Day"
+    };
+
+    const events = {
+      "2025-01-17":"Sports Day",
+      "2025-01-18":"Sports Day",
+      "2025-02-21":"Ammulgam Fest",
+      "2025-02-22":"Ammulgam Fest",
+      "2025-02-23":"Ammulgam Fest",
+      "2025-09-24":"Buildathon",
+      "2025-09-26":"Dandiya Night"
+    };
+
+    const calendarEl = document.getElementById('calendar');
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const weekDays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+    function ymd(d){
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const dd = String(d.getDate()).padStart(2,'0');
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    }
+
+    for(let m=0;m<12;m++){
+      const monthDiv = document.createElement('div');
+      monthDiv.className = 'month';
+      const monthHeader = document.createElement('div');
+      monthHeader.className = 'month-header';
+      monthHeader.innerHTML = `<div class="month-name">${monthNames[m]}</div><div class="month-sub">${YEAR}</div>`;
+      monthDiv.appendChild(monthHeader);
+
+      const table = document.createElement('table');
+      table.className = 'month-table';
+      const thead = document.createElement('thead');
+      const htr = document.createElement('tr');
+      weekDays.forEach(w=>{const th=document.createElement('th');th.textContent=w;htr.appendChild(th)});
+      thead.appendChild(htr);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      const first = new Date(YEAR,m,1);
+      const startWeekday = (first.getDay() + 6) % 7;
+      const daysInMonth = new Date(YEAR,m+1,0).getDate();
+
+      let tr = document.createElement('tr');
+      for(let i=0;i<startWeekday;i++) tr.appendChild(document.createElement('td'));
+
+      for(let day=1;day<=daysInMonth;day++){
+        const cur = new Date(YEAR,m,day);
+        const cell = document.createElement('td');
+        const dateStr = ymd(cur);
+        const isHoliday = holidays.hasOwnProperty(dateStr);
+        const isEvent = events.hasOwnProperty(dateStr);
+        const weekdayIndex = (cur.getDay() + 6) % 7;
+
+        if(weekdayIndex >=5) cell.classList.add('weekend');
+        if(isHoliday) cell.classList.add('holiday');
+        if(isEvent) cell.classList.add('event');
+
+        // show label with holiday/event name
+        let label = '';
+        if(isHoliday) label = `<div class="label">${holidays[dateStr]}</div>`;
+        else if(isEvent) label = `<div class="label">${events[dateStr]}</div>`;
+
+        cell.innerHTML = `<span class="date">${day}</span>${label}`;
+
+        cell.addEventListener('click',()=>{
+          if(isEvent){
+            openModal(dateStr, events[dateStr]);
+          } else if(isHoliday){
+            openModal(dateStr, holidays[dateStr]);
+          } else {
+            openModal(dateStr, "No holiday or event");
+          }
+        });
+
+        tr.appendChild(cell);
+        if(((weekdayIndex+1) % 7) === 0){
+          tbody.appendChild(tr);
+          tr = document.createElement('tr');
+        }
+      }
+
+      const lastWeekday = (new Date(YEAR,m,daysInMonth).getDay() + 6) % 7;
+      for(let i=lastWeekday+1;i<7;i++) tr.appendChild(document.createElement('td'));
+      tbody.appendChild(tr);
+      table.appendChild(tbody);
+      monthDiv.appendChild(table);
+      calendarEl.appendChild(monthDiv);
+    }
+
+    function openModal(date, info){
+      document.getElementById('modal-date').textContent = date;
+      document.getElementById('modal-info').textContent = info;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    // close modal with Escape or outside click
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #fff7f2;
+      color: #333;
+    }
+
+    /* Header */
+    .header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 40px 20px 20px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+    }
+
+    .header img {
+      max-width: 200px;
+      border-radius: 15px;
+    }
+
+    /* Main content */
+    .content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 20px;
+      background: #ffe5d9;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: #a14b36;
+    }
+
+    .card span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5a3a2e;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #ff6f61;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+
+    .bottom-nav i {
+      font-size: 1.6rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .bottom-nav i:hover {
+      color: #ffe5d9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="https://cdn-icons-png.flaticon.com/512/2970/2970785.png" alt="Students studying">
+    <h2>Student Dashboard</h2>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="card">
+      <i class='bx bx-qr'></i>
+      <span><a href="scanner.html">QR Code Scanner</a></span>
+    </div>
+
+    <div class="card">
+      <i class='bx bx-calendar-check'></i>
+      <span><a href="attenmarks.html">Attendance/Marks</a></span>
+    </div>
+
+    <div class="card">
+      <i class='bx bx-bell'></i>
+      <span><a href="notice.html">Notice</a></span>
+    </div>
+
+    <div class="card">
+      <i class='bx bx-book'></i>
+      <span><a href="notes.html">Notes</a></span>
+    </div>
+  
+  <div class="card">
+    <i class='bx bx-calendar'></i>
+    <span><a href="calendarnew.html">Calendar</a></span>
+  </div>
+
+
+</body>
+</html>

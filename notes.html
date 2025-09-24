@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #fff7f2;
+      color: #333;
+    }
+
+    /* Header */
+    .header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 40px 20px 20px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+    }
+
+    .header img {
+      max-width: 200px;
+      border-radius: 15px;
+    }
+
+    /* Content */
+    .content {
+      padding: 25px;
+    }
+
+    .notes-card {
+      background: #ffe5d9;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .notes-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      color: #a14b36;
+      margin-bottom: 15px;
+    }
+
+    .notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .notes-list li {
+      background: #fff;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notes-list li i {
+      color: #a14b36;
+      font-size: 1.3rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #ff6f61;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+
+    .bottom-nav i {
+      font-size: 1.6rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .bottom-nav i:hover {
+      color: #ffe5d9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="https://cdn-icons-png.flaticon.com/512/2970/2970785.png" alt="Students studying">
+    <h2>Student Dashboard</h2>
+  </div>
+
+  <!-- Notes Section -->
+  <div class="content">
+    <div class="notes-card">
+      <h2><i class='bx bx-book'></i> Notes</h2>
+      <ul class="notes-list">
+        <li><i class='bx bxs-file-html'></i><a href="chptwisehtml notes.html"> HTML</a></li>
+        <li><i class='bx bxl-python'></i><a href="chptwisepython notes.html"> Python</a></li>
+        <li><i class='bx bxl-java'></i> <a href="chptwisejave notes.html">Java</a></li>
+        <li><i class='bx bx-code-alt'></i><a href="chptwisec# notes.html"> C#</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <i class='bx bx-grid-alt'></i>
+    <i class='bx bx-home'></i>
+    <i class='bx bx-user'></i>
+  </div>
+
+</body>
+</html>
